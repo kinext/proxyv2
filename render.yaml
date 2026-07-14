@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: privacy-reader-proxy
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+
+    envVars:
+      - key: NODE_VERSION
+        value: "20.18.0"
+
+      - key: APP_NAME
+        value: Privacy Reader
+
+      - key: MAX_RESPONSE_BYTES
+        value: "2000000"
+
+      - key: FETCH_TIMEOUT_MS
+        value: "12000"
+
+      - key: RATE_LIMIT_WINDOW_MS
+        value: "60000"
+
+      - key: RATE_LIMIT_MAX
+        value: "60"
